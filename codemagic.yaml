@@ -1,0 +1,19 @@
+workflows:
+  android-apk:
+    name: Build Android APK
+    max_build_duration: 30
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+    scripts:
+      - name: Generate Android project files
+        script: |
+          if [ ! -d "android" ]; then
+            flutter create --org com.taskflow --project-name taskflow_flutter --platforms=android .
+          fi
+          flutter pub get
+      - name: Build APK
+        script: |
+          flutter build apk --release
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
